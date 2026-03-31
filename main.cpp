@@ -3,7 +3,8 @@
 using ll = long long;
 
 ll fibonacci_number(ll n) {
-    if (n <= 2 ) return 1;
+    if (n == 1 ) return 0;
+    if (n == 2 ) return 1;
     return fibonacci_number(n - 1) + fibonacci_number(n - 2);
 }
 
