@@ -2,15 +2,23 @@
 
 using ll = long long;
 
-ll fibonacci_number(ll n) {
-    if (n == 1 ) return 0;
-    if (n == 2 ) return 1;
-    return fibonacci_number(n - 1) + fibonacci_number(n - 2);
+void fibonacci_number(ll n) {
+    ll prev_prev = 0;
+    ll prev = 1;
+
+    std::cout << prev_prev << '\n';
+
+    ll curr = prev;
+    for (ll i = 1; i < n; i++) {
+        std::cout << curr << '\n';
+        curr = prev + prev_prev;
+        prev_prev = prev;
+        prev = curr;
+    }
 }
 
 
 int main() {
     std::cout << "Hello World!\n";
-    ll ans = fibonacci_number(10);
-    std::cout << ans;
+    fibonacci_number(10);
 }
